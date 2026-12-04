@@ -224,6 +224,16 @@ collections:
 
 # These settings control how pages and collections are included in the site
 defaults:
+  # The home page; kept here so the web editor (Pages CMS) only has to touch its title and text
+  - scope:
+      path: "_pages/about.md"
+    values:
+      permalink: /
+      author_profile: true
+      show_news: true
+      redirect_from:
+        - /about/
+        - /about.html
   # _posts
   - scope:
       path: ""

@@ -1,10 +1,5 @@
 ---
-permalink: /
 title: "About"
-author_profile: true
-redirect_from: 
-  - /about/
-  - /about.html
 ---
 
 👋 Hi! I'm an undergraduate researcher at the [Paul G. Allen School of Computer Science & Engineering](https://www.cs.washington.edu/) at the University of Washington (Class of 2029).
@@ -16,7 +11,3 @@ I work as a research assistant in [UW Robotics and State Estimation Lab](https:/
 - Robot learning & imitation learning
 - Contact-rich and force-aware manipulation  
 - Robotic evaluation benchmarks
-
-## News
-- **[2025/06]** Joined [Robotics and State Estimation](https://rse-lab.cs.washington.edu/) Lab as an undergraduate research assistant.
-- **[2025/03]** Admitted to [UW Paul G. Allen School of Computer Science & Engineering](https://www.cs.washington.edu/).

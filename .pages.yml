@@ -1,0 +1,90 @@
+# Pages CMS (https://pagescms.org): edit the site in the browser at app.pagescms.org.
+# Each save is a commit to master, which redeploys the site.
+media:
+  input: images
+  output: /images
+
+content:
+  - name: about
+    label: Home page
+    type: file
+    path: _pages/about.md
+    fields:
+      - name: title
+        label: Page title
+        type: string
+      - name: body
+        label: Text
+        type: rich-text
+
+  - name: news
+    label: News
+    type: file
+    path: _data/news.yml
+    fields:
+      - name: entries
+        label: News items (newest first)
+        type: object
+        list: true
+        fields:
+          - name: date
+            label: Date, e.g. 2025/06
+            type: string
+          - name: text
+            label: Text (Markdown links like [name](https://...) work)
+            type: string
+
+  - name: profile
+    label: Profile (left sidebar)
+    type: file
+    path: _data/profile.yml
+    fields:
+      - { name: name, label: Name, type: string }
+      - { name: pronouns, label: Pronouns, type: string }
+      - { name: bio, label: Short bio, type: text }
+      - { name: avatar, label: Photo, type: image }
+      - { name: location, label: Location, type: string }
+      - { name: employer, label: Affiliation, type: string }
+      - { name: email, label: Email, type: string }
+      - { name: github, label: GitHub username, type: string }
+      - { name: linkedin, label: LinkedIn username (the part after linkedin.com/in/), type: string }
+      - { name: googlescholar, label: Google Scholar profile URL, type: string }
+      - { name: orcid, label: ORCID URL, type: string }
+      - { name: twitter, label: X / Twitter username, type: string }
+      - { name: bluesky, label: Bluesky handle, type: string }
+
+  - name: publications
+    label: Publications
+    type: collection
+    path: _publications
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, venue, date]
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: venue, label: Venue, type: string }
+      - name: category
+        label: Section
+        type: select
+        default: conferences
+        required: true
+        options:
+          values: [conferences, manuscripts, books]
+      - { name: excerpt, label: One-line description, type: text }
+      - { name: citation, label: Citation, type: text }
+      - { name: paperurl, label: Paper link, type: string }
+      - { name: body, label: Details, type: rich-text }
+
+  - name: navigation
+    label: Top menu
+    type: file
+    path: _data/navigation.yml
+    fields:
+      - name: main
+        label: Menu links (e.g. Publications → /publications/)
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: url, label: Link, type: string }
